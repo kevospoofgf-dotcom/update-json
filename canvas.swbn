@@ -1,4 +1,4 @@
-„HðŸ–‹ðŸ“¦D2b  ¡kwebBundleIdx:air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai‚¡xecdsaP256SHA256PublicKeyX!#ÌpTæ±œÇƒD×@G€ìÊ•­{tcõ‘C§ÑvžuùéXG0E Bÿ’S®ïØpÙÜãgà ”©OUœÆ[g¸K‚¯‰‰rÅ! ÷R‰( _šH<a\¡²à*×²¬Ï¯ë/rŸÙ;â…HðŸŒðŸ“¦Db2  X„eindex¯iresponses ç‚ªxJisolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/‚	xOisolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/sw.js‚¡ÊNìxPisolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/app.js‚-No2xQisolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/app.css‚=xQisolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/hook.js‚œ€JxTisolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/index.html‚xWisolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/manifest.json‚ð¶½x[isolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/icons/icon128.png‚ú0¥x[isolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/icons/icon512.png‚ÿÕxjisolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/.well-known/manifest.webmanifest‚õs½Š‚Xž¥G:statusC200Lcontent-typeXtext/html; charset=utf-8Mcache-controlHno-storeXcross-origin-opener-policyKsame-originXcross-origin-embedder-policyLrequire-corpYd<!doctype html>
+„HðŸ–‹ðŸ“¦D2b  ¡kwebBundleIdx:air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai‚¡xecdsaP256SHA256PublicKeyX!#ÌpTæ±œÇƒD×@G€ìÊ•­{tcõ‘C§ÑvžuùéXF0D "T† “¯Ev°L{žÞí‚«—tÌÌ5E² |&é’†ÐBÔÆ‡2<¼'Aìì}×q#â´•]Íþ…HðŸŒðŸ“¦Db2  X„eindex¯iresponses ù‚ªxJisolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/‚	xOisolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/sw.js‚¡ÊNìxPisolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/app.js‚-No2xQisolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/app.css‚=xQisolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/hook.js‚œ€JxTisolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/index.html‚xWisolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/manifest.json‚ð¶Æx[isolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/icons/icon128.png‚úB¥x[isolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/icons/icon512.png‚ÿçxjisolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/.well-known/manifest.webmanifest‚õ|ÆŠ‚Xž¥G:statusC200Lcontent-typeXtext/html; charset=utf-8Mcache-controlHno-storeXcross-origin-opener-policyKsame-originXcross-origin-embedder-policyLrequire-corpYd<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1783,7 +1783,7 @@ function rewriteCss(css, origin) {
   css = css.replace(/@import\s+(["'])\//g, function (m, q) { return '@import ' + q + PROXY + enc + '/'; });
   return css;
 }
-‚XL£G:statusC200Lcontent-typeXapplication/manifest+jsonMcache-controlHno-storeYk{
+‚XL£G:statusC200Lcontent-typeXapplication/manifest+jsonMcache-controlHno-storeYt{
   "name": "Canvas",
   "short_name": "Canvas",
   "id": "isolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/",
@@ -1800,7 +1800,7 @@ function rewriteCss(css, origin) {
   "background_color": "#000000",
   "theme_color": "#000000",
   "isolated_storage": true,
-  "update_manifest_url": "https://raw.githubusercontent.com/killywilly/canvas-iwa/main/update.json",
+  "update_manifest_url": "https://raw.githubusercontent.com/kevospoofgf-dotcom/update-json/main/update.json",
   "icons": [
     {
       "src": "/icons/icon128.png",
@@ -1834,7 +1834,7 @@ function rewriteCss(css, origin) {
   "cross_origin_opener_policy": {
     "value": "same-origin"
   }
-}‚XL£G:statusC200Lcontent-typeXapplication/manifest+jsonMcache-controlHno-storeYk{
+}‚XL£G:statusC200Lcontent-typeXapplication/manifest+jsonMcache-controlHno-storeYt{
   "name": "Canvas",
   "short_name": "Canvas",
   "id": "isolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/",
@@ -1851,7 +1851,7 @@ function rewriteCss(css, origin) {
   "background_color": "#000000",
   "theme_color": "#000000",
   "isolated_storage": true,
-  "update_manifest_url": "https://raw.githubusercontent.com/killywilly/canvas-iwa/main/update.json",
+  "update_manifest_url": "https://raw.githubusercontent.com/kevospoofgf-dotcom/update-json/main/update.json",
   "icons": [
     {
       "src": "/icons/icon128.png",
@@ -1938,4 +1938,4 @@ vø{ê§Ä pæBPÚN››£†j¢â³¬ÃŸE 8u!(Ñáá§~2™AT•ŸÝ�
 €F›þVn6 <ºe*;  ¡Ž;  iÇ¿  !  þ¿Î  Ã^ƒ¿ƒ‚ pÐ 0øë	ðÀš¿  !  þm‡ 'P›Kƒ¿w Ð9Û_y‹  ·ú©õBÀGÛ(t›ßG#õæÏ
 Ð@IÍ~öøk@³ŸÒ €õ~µ±%{D ¶äÞ”¿% Lù«‚À‘] l¨ËÿÈH[vx7uíÃ
 À@bLyg„­«AÐl  ¯yê×èWñl€Þ  ^²Öï©¿ p`§  +vø9ÛÛ)pjY €_L÷ŸêðoYàÂ‡€'¦ûó-Ø- »»ßt¿ àË `àW‚  ~% `àWy^2¤Y îæ>/íQ¯Ú5`û @]Ûùtõ«Á_6dy  Ìi~/ëQ[›pº ÀÛžÚçi_½i¯À™0 °µAÿÌÚ¾ úJ·Lpìm„ ;/}ß±é}ÕÊù§š~ÙÄwj¿¾Ê²\pü´OõÖ—Häöé·ïØ´¾Rÿ
-ŽžRð¥Ù §úË§ß´#ƒ½RëƒÝ§%„Ù2ÂéSCÌõ³À¶žÞç{Îæ~—f¿S»~¹Ë¯ÿèÙ/Mæ[ó    IEND®B`‚H     Ê
+ŽžRð¥Ù §úË§ß´#ƒ½RëƒÝ§%„Ù2ÂéSCÌõ³À¶žÞç{Îæ~—f¿S»~¹Ë¯ÿèÙ/Mæ[ó    IEND®B`‚H     Ü
