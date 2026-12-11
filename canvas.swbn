@@ -1,0 +1,1941 @@
+„HðŸ–‹ðŸ“¦D2b  ¡kwebBundleIdx:air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai‚¡xecdsaP256SHA256PublicKeyX!#ÌpTæ±œÇƒD×@G€ìÊ•­{tcõ‘C§ÑvžuùéXG0E Bÿ’S®ïØpÙÜãgà ”©OUœÆ[g¸K‚¯‰‰rÅ! ÷R‰( _šH<a\¡²à*×²¬Ï¯ë/rŸÙ;â…HðŸŒðŸ“¦Db2  X„eindex¯iresponses ç‚ªxJisolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/‚	xOisolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/sw.js‚¡ÊNìxPisolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/app.js‚-No2xQisolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/app.css‚=xQisolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/hook.js‚œ€JxTisolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/index.html‚xWisolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/manifest.json‚ð¶½x[isolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/icons/icon128.png‚ú0¥x[isolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/icons/icon512.png‚ÿÕxjisolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/.well-known/manifest.webmanifest‚õs½Š‚Xž¥G:statusC200Lcontent-typeXtext/html; charset=utf-8Mcache-controlHno-storeXcross-origin-opener-policyKsame-originXcross-origin-embedder-policyLrequire-corpYd<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Canvas</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/icons/icon128.png">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div id="frame-wrap">
+    <iframe id="frame" title="Canvas" referrerpolicy="no-referrer"></iframe>
+    <controlledframe id="cf" title="Canvas"></controlledframe>
+    <div id="preload" class="preload">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="1" y="1" width="62" height="62" rx="15" fill="#000"/>
+        <path d="M43.5 22.5a14.5 14.5 0 1 0 .2 19.2" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round"/>
+      </svg>
+      <div class="wordmark">Canvas</div>
+      <form id="start-form" autocomplete="off">
+        <input id="start-input" type="text" spellcheck="false" placeholder="Search or enter a URL" autofocus>
+      </form>
+    </div>
+  </div>
+
+  <div id="bar" class="bar hidden">
+    <svg class="bar-mark" viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="1" y="1" width="62" height="62" rx="15" fill="#000"/>
+      <path d="M43.5 22.5a14.5 14.5 0 1 0 .2 19.2" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round"/>
+    </svg>
+    <form id="go-form" autocomplete="off">
+      <input id="url" type="text" spellcheck="false" placeholder="Search or enter a URL">
+    </form>
+    <div id="progress" class="progress"></div>
+  </div>
+
+  <div id="nav" class="nav">
+    <button id="back" title="Back" aria-label="Back">
+      <svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button id="fwd" title="Forward" aria-label="Forward">
+      <svg viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <div id="hint" class="hint" role="status" aria-live="polite"></div>
+  <div id="sent-dot" class="sent-dot" aria-hidden="true"></div>
+
+  <div id="shotctl" class="shotctl">
+    <button id="dismiss" class="shotbtn dismiss" title="Clear answer" aria-label="Clear answer">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button id="shot" class="shotbtn" title="Ask about this page" aria-label="Ask about this page">
+      <svg viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+    </button>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
+‚Xž¥G:statusC200Lcontent-typeXtext/html; charset=utf-8Mcache-controlHno-storeXcross-origin-opener-policyKsame-originXcross-origin-embedder-policyLrequire-corpYd<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Canvas</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/icons/icon128.png">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div id="frame-wrap">
+    <iframe id="frame" title="Canvas" referrerpolicy="no-referrer"></iframe>
+    <controlledframe id="cf" title="Canvas"></controlledframe>
+    <div id="preload" class="preload">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="1" y="1" width="62" height="62" rx="15" fill="#000"/>
+        <path d="M43.5 22.5a14.5 14.5 0 1 0 .2 19.2" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round"/>
+      </svg>
+      <div class="wordmark">Canvas</div>
+      <form id="start-form" autocomplete="off">
+        <input id="start-input" type="text" spellcheck="false" placeholder="Search or enter a URL" autofocus>
+      </form>
+    </div>
+  </div>
+
+  <div id="bar" class="bar hidden">
+    <svg class="bar-mark" viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="1" y="1" width="62" height="62" rx="15" fill="#000"/>
+      <path d="M43.5 22.5a14.5 14.5 0 1 0 .2 19.2" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round"/>
+    </svg>
+    <form id="go-form" autocomplete="off">
+      <input id="url" type="text" spellcheck="false" placeholder="Search or enter a URL">
+    </form>
+    <div id="progress" class="progress"></div>
+  </div>
+
+  <div id="nav" class="nav">
+    <button id="back" title="Back" aria-label="Back">
+      <svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button id="fwd" title="Forward" aria-label="Forward">
+      <svg viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <div id="hint" class="hint" role="status" aria-live="polite"></div>
+  <div id="sent-dot" class="sent-dot" aria-hidden="true"></div>
+
+  <div id="shotctl" class="shotctl">
+    <button id="dismiss" class="shotbtn dismiss" title="Clear answer" aria-label="Clear answer">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button id="shot" class="shotbtn" title="Ask about this page" aria-label="Ask about this page">
+      <svg viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+    </button>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
+‚XI£G:statusC200Lcontent-typeWtext/css; charset=utf-8Mcache-controlHno-storeYî:root {
+  --ink: #0a0a0b;
+  --paper: #0d0d0f;
+  --line: rgba(255, 255, 255, 0.09);
+  --text: #e9e9ec;
+  --dim: rgba(233, 233, 236, 0.45);
+  --chrome-h: 46px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #000;
+  color: var(--text);
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#frame-wrap { position: fixed; inset: 0; }
+
+#frame,
+#cf {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+
+#cf { display: none; }
+
+/* ---------- launch pane ---------- */
+
+.preload {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: #000;
+  z-index: 40;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.preload.gone { opacity: 0; visibility: hidden; }
+
+.preload .mark { width: 62px; height: 62px; }
+
+.wordmark {
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 300;
+  color: #f2f2f4;
+  margin-bottom: 8px;
+}
+
+#start-form { width: min(520px, 78vw); }
+
+#start-input,
+#url {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  font: inherit;
+  padding: 10px 18px;
+  outline: none;
+  transition: background 0.18s ease, border-color 0.18s ease;
+  user-select: text;
+}
+
+#start-input::placeholder,
+#url::placeholder { color: var(--dim); }
+
+#start-input:focus,
+#url:focus {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* ---------- stealth bar ---------- */
+
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--chrome-h);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  background: rgba(10, 10, 11, 0.92);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--line);
+  z-index: 30;
+  transition: transform 0.24s ease, opacity 0.24s ease;
+}
+
+.bar.hidden {
+  transform: translateY(-102%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bar-mark { width: 22px; height: 22px; flex: 0 0 auto; }
+
+#go-form { flex: 1 1 auto; }
+
+#url {
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 1.5px;
+  width: 0;
+  background: #fff;
+  opacity: 0;
+  transition: width 0.3s ease, opacity 0.25s ease;
+}
+
+.progress.on { opacity: 0.55; }
+
+/* ---------- discreet back / forward ---------- */
+
+.nav {
+  position: fixed;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  gap: 6px;
+  z-index: 35;
+}
+
+.nav button {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(0, 0, 0, 0.28);
+  color: #fff;
+  opacity: 0.11;
+  cursor: pointer;
+  transition: opacity 0.22s ease, background 0.22s ease;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.nav button svg { width: 15px; height: 15px; }
+
+.nav button:hover { opacity: 0.85; background: rgba(0, 0, 0, 0.55); }
+.nav button:active { opacity: 1; }
+.nav button:disabled { opacity: 0.05; cursor: default; }
+
+/* ---------- answer overlay ---------- */
+
+.hint {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translate(-50%, 6px);
+  max-width: 60vw;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(12, 12, 14, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 36;
+}
+
+.hint.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- discreet "sent" indicator ---------- */
+
+.sent-dot {
+  position: fixed;
+  right: 14px;
+  bottom: 54px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2ee06f;
+  box-shadow: 0 0 6px rgba(46, 224, 111, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  z-index: 37;
+}
+
+.sent-dot.on { opacity: 0.9; }
+
+/* ---------- discreet screenshot ask (bottom-left) ---------- */
+
+.shotctl {
+  position: fixed;
+  left: 10px;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 35;
+}
+
+.shotbtn {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(0, 0, 0, 0.28);
+  color: #fff;
+  opacity: 0.11;
+  cursor: pointer;
+  transition: opacity 0.22s ease, background 0.22s ease;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.shotbtn svg { width: 15px; height: 15px; }
+.shotbtn:hover { opacity: 0.85; background: rgba(0, 0, 0, 0.55); }
+
+/* sits above the screenshot button; only appears while an answer is up */
+.shotbtn.dismiss {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.shotbtn.dismiss.vis {
+  opacity: 0.35;
+  pointer-events: auto;
+}
+
+.shotbtn.dismiss.vis:hover { opacity: 0.9; }
+‚XQ£G:statusC200Lcontent-typeXtext/javascript; charset=utf-8Mcache-controlHno-storeYnÛ/* Canvas â€” shell logic.
+ * URL bar, stealth chrome, discreet history, highlight -> answer overlay.
+ */
+'use strict';
+
+/* ------------------------------------------------------------------ */
+/* config                                                             */
+/* ------------------------------------------------------------------ */
+
+var AI_KEYS = [
+  'AQ.Ab8RN6Jd14M1ob5-jEH-hCD2iLVotA8HOcNvfxnQ5ZMAc5vdNw',
+  'AQ.Ab8RN6J6XPPwrBoYWeOW68o5F69Wck5IWt5m0ODeP9rG0wzFag',
+  'AQ.Ab8RN6LcXnlfQkTVOoe2hyx08gVQaGCzWAfRszPPIDtYtPq9VA',
+  'AQ.Ab8RN6IoJZ1gHGGmkKJUzAKSNfJ0asfY2mYTT_uiw8v20igBTQ',
+  'AQ.Ab8RN6JPrpvDKXiYaqALXi_N3xUw4BFU06fAKtahnj-4WR79-w',
+  'AQ.Ab8RN6Jlhom-035TEgP8ty2joeUinDL5-Mh0s0rauj9aPVNJLw',
+  'AQ.Ab8RN6JyVsLB02AVvuUzwxpfgc8zrPZgUer-5rJ-NUeelsqPgg',
+  'AQ.Ab8RN6Icyx4I-vnYq7ljgcX4LCCQdA9RCMjZDkoW1pD4eqfibg'
+];
+
+// Gemini 3.5 flash only. flash-lite returns 400 on these keys
+// (verified repeatedly), so it is not in the chain. Keys are tried
+// sequentially: one request at a time, next key only on failure â€”
+// parallel racing burns quota on every leg and just hits 429s faster.
+var AI_MODELS = ['gemini-3.5-flash'];
+
+var AI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/';
+
+var SYSTEM = [
+  'You answer multiple-choice questions from a student who highlighted the question.',
+  'Reply with ONLY the correct option letter (A, B, C, or D) when the question has',
+  'lettered options. Otherwise reply with the shortest correct answer, maximum two',
+  'words. Nothing else: no explanation, no punctuation, no preamble, no markdown.',
+  'Never repeat or quote the question.'
+].join(' ');
+
+var PROXY = '/_p/';
+var SELECT_DEBOUNCE = 120;
+
+/* ------------------------------------------------------------------ */
+/* elements                                                           */
+/* ------------------------------------------------------------------ */
+
+var frame = document.getElementById('frame');
+var wrap = document.getElementById('frame-wrap');
+var preload = document.getElementById('preload');
+var startForm = document.getElementById('start-form');
+var startInput = document.getElementById('start-input');
+var bar = document.getElementById('bar');
+var goForm = document.getElementById('go-form');
+var urlInput = document.getElementById('url');
+var progress = document.getElementById('progress');
+var backBtn = document.getElementById('back');
+var fwdBtn = document.getElementById('fwd');
+var hint = document.getElementById('hint');
+var sentDot = document.getElementById('sent-dot');
+var sentDotTimer = null;
+var shotBtn = document.getElementById('shot');
+var dismissBtn = document.getElementById('dismiss');
+
+/* small green pulse, bottom-right: flashes when triple-E fires and
+ * again when the question has actually been uploaded/answered */
+function flashSentDot() {
+  if (!sentDot) return;
+  sentDot.classList.add('on');
+  clearTimeout(sentDotTimer);
+  sentDotTimer = setTimeout(function () { sentDot.classList.remove('on'); }, 1500);
+}
+
+/* Controlled frame (the real IWA browser): loads any URL natively with
+ * the browser's own network stack â€” no same-origin proxy, no rewriting,
+ * no TLS fingerprint problems. Available only inside an IWA whose
+ * manifest grants controlled-frame; in plain-page dev mode the element
+ * is unknown and the iframe+proxy path below is used instead. */
+var cf = document.getElementById('cf');
+var useCF = false;
+try {
+  var probeEl = document.createElement('controlledframe');
+  useCF = !!(probeEl && typeof probeEl.executeScript === 'function');
+} catch (e) { useCF = false; }
+if (useCF && cf) {
+  cf.style.display = 'block';
+  frame.style.display = 'none';
+} else {
+  useCF = false;
+}
+
+var ttPolicy = null;
+
+/* ------------------------------------------------------------------ */
+/* state                                                              */
+/* ------------------------------------------------------------------ */
+
+var currentUrl = '';
+var started = false;
+var aiAbort = null;
+var pendingTimer = null;
+var pendingText = '';
+var lastAnswerFor = '';
+var frameWatched = false;
+var eeeCount = 0;
+var eeeLast = 0;
+
+/* ------------------------------------------------------------------ */
+/* url helpers                                                        */
+/* ------------------------------------------------------------------ */
+
+function isUrlish(s) {
+  return /^[a-z][a-z0-9+.-]*:\/\//i.test(s) ||
+    /^localhost(:\d+)?(\/|$)/i.test(s) ||
+    /^\d{1,3}(\.\d{1,3}){3}(:\d+)?(\/|$)/.test(s) ||
+    /^[^\s/]+\.[a-z]{2,}(:\d+)?(\/|$|\?)/i.test(s);
+}
+
+function normalise(input) {
+  var s = String(input || '').trim();
+  if (!s) return '';
+  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) return s;
+  if (isUrlish(s)) return 'https://' + s.replace(/^\/+/, '');
+  return 'https://www.google.com/search?q=' + encodeURIComponent(s);
+}
+
+function toProxy(realUrl) {
+  try {
+    var u = new URL(realUrl);
+    return PROXY + encodeURIComponent(u.origin) + u.pathname + u.search;
+  } catch (e) {
+    return realUrl;
+  }
+}
+
+function fromProxy(href) {
+  try {
+    var u = new URL(href);
+    if (u.pathname.indexOf(PROXY) !== 0) return '';
+    var rest = u.pathname.slice(PROXY.length);
+    var i = rest.indexOf('/');
+    var enc = i === -1 ? rest : rest.slice(0, i);
+    var path = i === -1 ? '/' : rest.slice(i);
+    return decodeURIComponent(enc) + path + u.search;
+  } catch (e) {
+    return '';
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* navigation                                                         */
+/* ------------------------------------------------------------------ */
+
+var swGateWaited = false;
+
+function navigate(realUrl) {
+  if (useCF) {
+    currentUrl = realUrl;
+    urlInput.value = realUrl;
+    startInput.value = realUrl;
+
+    progress.classList.add('on');
+    progress.style.width = '22%';
+
+    frameWatched = false;
+    hideHint();
+    try { cf.src = realUrl; } catch (e) {}
+
+    if (!started) {
+      started = true;
+      preload.classList.add('gone');
+    }
+    hideChrome();
+    return;
+  }
+  // First navigation must wait until the service worker controls this
+  // page, or the /_p/ iframe request bypasses the SW entirely and hits
+  // a bundle miss (blank frame). One-time gate, 3.5s max.
+  if (!swGateWaited && 'serviceWorker' in navigator && !navigator.serviceWorker.controller) {
+    swGateWaited = true;
+    var proceeded = false;
+    var go = function () {
+      if (proceeded) return;
+      proceeded = true;
+      navigate(realUrl);
+    };
+    if (navigator.serviceWorker.ready) {
+      navigator.serviceWorker.ready.then(function () { setTimeout(go, 60); }).catch(go);
+    }
+    setTimeout(go, 3500);
+    return;
+  }
+  currentUrl = realUrl;
+  urlInput.value = realUrl;
+  startInput.value = realUrl;
+
+  progress.classList.add('on');
+  progress.style.width = '22%';
+
+  frameWatched = false;
+  frame.src = toProxy(realUrl);
+
+  if (!started) {
+    started = true;
+    preload.classList.add('gone');
+  }
+
+  // chrome goes away the moment navigation starts, not just on load â€”
+  // after submit the frame is all that is on screen (onFrameLoad hides
+  // it again for in-frame navigations)
+  hideChrome();
+}
+
+function onFrameLoad() {
+  progress.style.width = '100%';
+  setTimeout(function () {
+    progress.classList.remove('on');
+    progress.style.width = '0';
+  }, 220);
+
+  // the page may have moved us; read the real address back out
+  try {
+    var real = fromProxy(frame.contentWindow.location.href);
+    if (real) {
+      currentUrl = real;
+      urlInput.value = real;
+    }
+  } catch (e) { /* not reachable yet */ }
+
+  hideChrome();
+  frameWatched = false; // new document (incl. in-frame link clicks) â€” re-watch it
+  watchSelection();
+  hideHint();
+}
+
+/* Controlled-frame guest hook: same canvas-hook messages the proxy
+ * path's hook.js sends, injected with executeScript (which runs in the
+ * guest page regardless of its origin). Selection in the guest fires
+ * selectionchange there; we only hear about it through these messages. */
+var HOOK_CODE = [
+  '(function () {',
+  '  if (window.__canvasHook) return;',
+  '  window.__canvasHook = true;',
+  '  function send() {',
+  '    try {',
+  "      var s = window.getSelection();",
+  "      var txt = '';",
+  "      try { txt = (s && s.rangeCount) ? s.getRangeAt(0).toString() : String(s || ''); } catch (e2) { txt = String(s || ''); }",
+  "      parent.postMessage({ source: 'canvas-hook', type: 'selection',",
+  "        text: txt }, '*');",
+  '    } catch (e) {}',
+  '  }',
+  "  document.addEventListener('selectionchange', send, true);",
+  "  document.addEventListener('mouseup', function () { setTimeout(send, 0); }, true);",
+  "  document.addEventListener('keyup', function () { setTimeout(send, 0); }, true);",
+  "  document.addEventListener('keydown', function (e) {",
+  "    if (e.key === 'Escape') { window.__canvasEsc = true; }",
+  "    if (e.key === 'e' || e.key === 'E') {",
+  '      window.__canvasE = (window.__canvasE || 0) + 1;',
+  '      window.__canvasET = Date.now();',
+  '    }',
+  '  }, true);',
+  '})();'
+].join('\n');
+
+function injectHook() {
+  if (!useCF || !cf) return;
+  function attempt(code) {
+    try {
+      var r = cf.executeScript({ code: code });
+      if (r && typeof r.catch === 'function') {
+        return r.catch(function () { throw new Error('executeScript rejected'); });
+      }
+      return Promise.resolve();
+    } catch (e) {
+      return Promise.reject(e);
+    }
+  }
+  // Plain string first (that's what the kitchen sink uses); Trusted
+  // Types wrapping only as a fallback if the plain attempt fails.
+  attempt(HOOK_CODE).catch(function () {
+    if (!ttPolicy) return;
+    try {
+      var code = ttPolicy.createScript(HOOK_CODE);
+      attempt(code).catch(function () {});
+    } catch (e) {}
+  });
+}
+
+/* Guest selection polling. A controlled-frame guest has no working
+ * postMessage channel to the embedder, but executeScript returns its
+ * result to us â€” so poll the guest's selection (and the eee/Escape
+ * flags the injected hook maintains) every 150ms. This sees mouse
+ * highlights, triple-click paragraph selections, and keyboard
+ * selections alike, with no SW or proxy involved. */
+var cfPollTimer = null;
+var lastPolledText = '';
+
+function cfExec(code, done) {
+  if (!useCF || !cf) return;
+  try {
+    var r = cf.executeScript({ code: code });
+    if (r && typeof r.then === 'function') {
+      r.then(function (v) {
+        if (Array.isArray(v)) v = v[0];
+        done(v);
+      }).catch(function () {});
+    }
+  } catch (e) {}
+}
+
+function cfResetFlags() {
+  cfExec('window.__canvasE = 0; window.__canvasET = 0; window.__canvasEsc = false;', function () {});
+}
+
+function cfPoll() {
+  if (!useCF || !cf) return;
+  cfExec(
+    "JSON.stringify({ sel: (function () { var s = window.getSelection(); if (!s || !s.rangeCount) return ''; try { return s.getRangeAt(0).toString(); } catch (e) { return String(s || ''); } })(), e: (window.__canvasE || 0), esc: !!window.__canvasEsc, hook: !!window.__canvasHook })",
+    function (v) {
+      if (typeof v !== 'string') return;
+      var d = null;
+      try { d = JSON.parse(v); } catch (e) { return; }
+      var text = String(d.sel || '').replace(/\s+/g, ' ').trim();
+      window.__canvasPolls = (window.__canvasPolls || 0) + 1;
+      window.__canvasLastSel = text;
+
+      // self-heal: if this document never got the hook (loadstop raced
+      // us, or the guest navigated without firing it), inject now
+      if (!d.hook) injectHook();
+
+      if (d.esc) {
+        cfResetFlags();
+        showChrome();
+      }
+
+      // triple-E in the guest: send the current highlight right now
+      if (d.e >= 3 && text.length >= 8) {
+        cfResetFlags();
+        flashSentDot();
+        clearTimeout(pendingTimer);
+        pendingText = text;
+        lastPolledText = text;
+        ask(text);
+        return;
+      }
+
+      if (text !== lastPolledText) {
+        lastPolledText = text;
+        queueSelection(text);
+      }
+    }
+  );
+}
+
+function startCfPolling() {
+  if (!useCF || cfPollTimer) return;
+  cfPollTimer = setInterval(cfPoll, 150);
+}
+
+function onCfLoadStop(e) {
+  progress.style.width = '100%';
+  setTimeout(function () {
+    progress.classList.remove('on');
+    progress.style.width = '0';
+  }, 220);
+
+  var u = '';
+  if (e && typeof e.url === 'string' && e.url) u = e.url;
+  if (!u) { try { u = cf.src || ''; } catch (err) {} }
+  if (u && u !== 'about:blank') {
+    currentUrl = u;
+    urlInput.value = u;
+  }
+
+  hideChrome();
+  hideHint();
+  injectHook();
+  lastPolledText = '';
+  startCfPolling();
+}
+
+function onCfLoadCommit(e) {
+  if (e && typeof e.url === 'string' && e.url && e.url !== 'about:blank') {
+    currentUrl = e.url;
+    urlInput.value = e.url;
+  }
+  progress.classList.add('on');
+  progress.style.width = '45%';
+}
+
+function showChrome() {
+  bar.classList.remove('hidden');
+  urlInput.value = currentUrl;
+  urlInput.select();
+  urlInput.focus();
+}
+
+function hideChrome() {
+  bar.classList.add('hidden');
+  urlInput.blur();
+}
+
+/* ------------------------------------------------------------------ */
+/* selection -> answer                                                */
+/* ------------------------------------------------------------------ */
+
+function watchSelection() {
+  if (frameWatched) return;
+  var doc = null;
+  try { doc = frame.contentDocument; } catch (e) { doc = null; }
+  if (!doc) return;
+
+  frameWatched = true;
+
+  doc.addEventListener('selectionchange', function () { queueSelection(readSelection(doc)); }, true);
+  doc.addEventListener('mouseup', function () {
+    setTimeout(function () { queueSelection(readSelection(doc)); }, 0);
+  }, true);
+  doc.addEventListener('keyup', function () {
+    setTimeout(function () { queueSelection(readSelection(doc)); }, 0);
+  }, true);
+}
+
+function readSelection(doc) {
+  try {
+    var sel = doc.getSelection();
+    return sel ? String(sel).replace(/\s+/g, ' ').trim() : '';
+  } catch (e) {
+    return '';
+  }
+}
+
+function queueSelection(text) {
+  clearTimeout(pendingTimer);
+
+  if (!text || text.length < 8) {
+    hideHint();
+    pendingText = '';
+    lastAnswerFor = ''; // reset so re-highlighting the same text asks again
+    if (aiAbort) { try { aiAbort.abort(); } catch (e) {} aiAbort = null; }
+    return;
+  }
+
+  if (text === pendingText && lastAnswerFor === text) return;
+  pendingText = text;
+
+  // keep the current pill up while the new selection settles
+  pendingTimer = setTimeout(function () { ask(pendingText); }, SELECT_DEBOUNCE);
+}
+
+// pages that swap documents or nest frames report through the hook too
+window.addEventListener('message', function (e) {
+  var d = e.data;
+  if (!d || d.source !== 'canvas-hook') return;
+  if (d.type === 'selection') {
+    if (typeof d.text === 'string') queueSelection(d.text.replace(/\s+/g, ' ').trim());
+  } else if (d.type === 'escape') {
+    showChrome();
+  }
+});
+
+function firstTwoWords(s) {
+  return String(s || '')
+    .replace(/[*_`#>"â€œâ€â€˜â€™]/g, '')
+    .replace(/^\s*(answer|correct answer)\s*:\s*/i, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .join(' ');
+}
+
+function showHint(text) {
+  hint.textContent = text;
+  hint.classList.add('on');
+  if (dismissBtn) dismissBtn.classList.add('vis');
+}
+
+function hideHint() {
+  hint.classList.remove('on');
+  hint.textContent = '';
+  if (dismissBtn) dismissBtn.classList.remove('vis');
+}
+
+/* ------------------------------------------------------------------ */
+/* gemini                                                             */
+/* ------------------------------------------------------------------ */
+
+function buildBody(text) {
+  return {
+    systemInstruction: { parts: [{ text: SYSTEM }] },
+    contents: [{ role: 'user', parts: [{ text: 'Highlighted question:\n' + text }] }],
+    generationConfig: {
+      temperature: 0,
+      // 24 tokens is eaten entirely by thinking tokens and returns an
+      // empty content part; thinking off + a real budget fixes it.
+      maxOutputTokens: 128,
+      thinkingConfig: { thinkingBudget: 0 },
+      topP: 0.1,
+      candidateCount: 1
+    }
+  };
+}
+
+function buildVisionBody(dataUrl) {
+  var comma = dataUrl.indexOf(',');
+  var mime = 'image/jpeg';
+  var m = /^data:([^;]+);/.exec(dataUrl);
+  if (m) mime = m[1];
+  var data = comma === -1 ? dataUrl : dataUrl.slice(comma + 1);
+  return {
+    systemInstruction: { parts: [{ text: SYSTEM }] },
+    contents: [{ role: 'user', parts: [
+      { text: 'Screenshot of the page the student is looking at. Answer the multiple-choice question visible in it.' },
+      { inlineData: { mimeType: mime, data: data } }
+    ]}],
+    generationConfig: {
+      temperature: 0,
+      maxOutputTokens: 128,
+      thinkingConfig: { thinkingBudget: 0 },
+      topP: 0.1,
+      candidateCount: 1
+    }
+  };
+}
+
+function captureCf() {
+  return new Promise(function (resolve) {
+    if (!useCF || !cf || typeof cf.captureVisibleRegion !== 'function') { resolve(null); return; }
+    var done = false;
+    var fin = function (v) {
+      if (done) return;
+      done = true;
+      if (Array.isArray(v)) v = v[0];
+      resolve(typeof v === 'string' && v.indexOf('data:') === 0 ? v : null);
+    };
+    try {
+      var r = cf.captureVisibleRegion({ format: 'jpeg', quality: 85 }, function (d) { fin(d); });
+      if (r && typeof r.then === 'function') {
+        r.then(function (v) { fin(v); }).catch(function () {});
+      }
+    } catch (e) {
+      try {
+        var r2 = cf.captureVisibleRegion();
+        if (r2 && typeof r2.then === 'function') {
+          r2.then(function (v) { fin(v); }).catch(function () { fin(null); });
+        } else {
+          fin(r2);
+        }
+      } catch (e2) { fin(null); }
+    }
+    // captureVisibleRegion can hang forever when the guest is not
+    // visible (e.g. while a debugger is attached); never let the
+    // screenshot flow wedge on it. One retry covers the transient
+    // first-call-after-navigation misses.
+    setTimeout(function () {
+      if (done) return;
+      try {
+        var r3 = cf.captureVisibleRegion({ format: 'jpeg', quality: 85 }, function (d) { fin(d); });
+        if (r3 && typeof r3.then === 'function') {
+          r3.then(function (v) { fin(v); }).catch(function () {});
+        }
+      } catch (e3) {}
+      setTimeout(function () { fin(null); }, 4000);
+    }, 2500);
+  });
+}
+
+function downscaleDataUrl(dataUrl) {
+  return new Promise(function (resolve) {
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var maxW = 1024;
+        var w = img.naturalWidth || img.width;
+        var h = img.naturalHeight || img.height;
+        if (!w || !h) { resolve(dataUrl); return; }
+        var scale = w > maxW ? maxW / w : 1;
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.round(w * scale);
+        canvas.height = Math.round(h * scale);
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', 0.82));
+      } catch (e) { resolve(dataUrl); }
+    };
+    img.onerror = function () { resolve(dataUrl); };
+    img.src = dataUrl;
+  });
+}
+
+function askWith(makeBody, token) {
+  if (aiAbort) { try { aiAbort.abort(); } catch (e) {} }
+
+  var controller = new AbortController();
+  aiAbort = controller;
+  var askedFor = token;
+
+  showHint('â€¦');
+  flashSentDot();
+  lastAnswerFor = askedFor;
+
+  var payload;
+  try { payload = JSON.stringify(makeBody()); } catch (e) { hideHint(); return; }
+
+  // Sequential fallback: one request at a time, in key order. The next
+  // key is only tried after the previous one fails (429 quota, 400,
+  // network error, or empty content). Parallel racing burned one
+  // request per key per question and exhausted quotas 4x faster.
+  var combos = [];
+  AI_MODELS.forEach(function (m) {
+    AI_KEYS.forEach(function (k) { combos.push([m, k]); });
+  });
+
+  var idx = 0;
+  var answered = false;
+
+  function finishFail() {
+    if (lastAnswerFor === askedFor) lastAnswerFor = ''; // allow a later retry
+    if (pendingText === askedFor && !controller.signal.aborted) hideHint();
+  }
+
+  function attempt() {
+    if (answered || controller.signal.aborted || pendingText !== askedFor) return;
+    if (idx >= combos.length) { finishFail(); return; }
+    var pair = combos[idx++];
+
+    fetch(AI_ENDPOINT + pair[0] + ':generateContent?key=' + encodeURIComponent(pair[1]), {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: payload,
+      signal: controller.signal
+    }).then(function (res) {
+      if (!res.ok) { attempt(); return null; }
+      return res.json();
+    }).then(function (json) {
+      if (!json || answered || controller.signal.aborted) return;
+      if (pendingText !== askedFor) return; // moved on
+      var raw = '';
+      try {
+        var cand = json.candidates[0];
+        raw = (cand.content.parts || []).map(function (p) { return p.text || ''; }).join(' ');
+      } catch (e) { raw = ''; }
+      var words = firstTwoWords(raw);
+      if (!words) { attempt(); return; } // empty content â€” next key
+      answered = true;
+      showHint(words);
+      flashSentDot();
+    }).catch(function (err) {
+      if (err && err.name === 'AbortError') return;
+      if (pendingText !== askedFor) return;
+      attempt();
+    });
+  }
+
+  attempt();
+}
+
+function ask(text) {
+  askWith(function () { return buildBody(text); }, text);
+}
+
+function askImage(dataUrl) {
+  var token = '__shot__' + Date.now();
+  pendingText = token;
+  clearTimeout(pendingTimer);
+  askWith(function () { return buildVisionBody(dataUrl); }, token);
+}
+
+function screenshotAsk() {
+  flashSentDot();
+  if (!useCF) {
+    // plain-page fallback: no guest rasterizer, ask with readable text
+    var t = '';
+    try {
+      t = String((frame.contentDocument.body.innerText || '')).replace(/\s+/g, ' ').trim().slice(0, 4000);
+    } catch (e) {}
+    if (t.length >= 8) ask(t);
+    return;
+  }
+  captureCf().then(function (d) {
+    if (!d) { hideHint(); return null; }
+    return downscaleDataUrl(d);
+  }).then(function (d) {
+    if (!d) return;
+    askImage(d);
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* wiring                                                             */
+/* ------------------------------------------------------------------ */
+
+startForm.addEventListener('submit', function (e) {
+  e.preventDefault();
+  var u = normalise(startInput.value);
+  if (!u) return;
+  navigate(u);
+});
+
+goForm.addEventListener('submit', function (e) {
+  e.preventDefault();
+  var u = normalise(urlInput.value);
+  if (!u) return;
+  navigate(u);
+  hideChrome();
+});
+
+if (useCF && cf) {
+  try { cf.addEventListener('loadstop', onCfLoadStop); } catch (e) {}
+  try { cf.addEventListener('loadcommit', onCfLoadCommit); } catch (e) {}
+  try { cf.onloadstop = onCfLoadStop; } catch (e) {}
+  // Persistent guest hook via content scripts (survives navigations
+  // without depending on loadstop timing); executeScript injection on
+  // loadstop + poll self-heal remain as fallbacks.
+  try {
+    if (typeof cf.addContentScripts === 'function') {
+      var acs = cf.addContentScripts([{
+        name: 'canvas-hook',
+        matches: ['*://*/*'],
+        js: { code: HOOK_CODE },
+        runAt: 'document_idle'
+      }]);
+      if (acs && typeof acs.then === 'function') {
+        acs.then(function () { window.__canvasAcs = 'ok'; })
+          .catch(function (e) { window.__canvasAcs = 'err ' + (e && e.message); });
+      } else {
+        window.__canvasAcs = 'sync:' + String(acs);
+      }
+    } else {
+      window.__canvasAcs = 'no-api';
+    }
+  } catch (e) { window.__canvasAcs = 'throw ' + e.message; }
+  startCfPolling();
+} else {
+  frame.addEventListener('load', onFrameLoad);
+}
+
+if (shotBtn) shotBtn.addEventListener('click', screenshotAsk);
+if (dismissBtn) dismissBtn.addEventListener('click', function () {
+  if (aiAbort) { try { aiAbort.abort(); } catch (e) {} aiAbort = null; }
+  pendingText = '';
+  hideHint();
+});
+
+backBtn.addEventListener('click', function () {
+  if (useCF) {
+    try {
+      if (typeof cf.back === 'function') cf.back();
+      else if (typeof cf.goBack === 'function') cf.goBack();
+    } catch (e) {}
+    return;
+  }
+  try { frame.contentWindow.history.back(); } catch (e) {}
+});
+
+fwdBtn.addEventListener('click', function () {
+  if (useCF) {
+    try {
+      if (typeof cf.forward === 'function') cf.forward();
+      else if (typeof cf.goForward === 'function') cf.goForward();
+    } catch (e) {}
+    return;
+  }
+  try { frame.contentWindow.history.forward(); } catch (e) {}
+});
+
+window.addEventListener('keydown', function (e) {
+  var typing = /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName || '');
+
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'l') {
+    e.preventDefault();
+    showChrome();
+    return;
+  }
+  if (e.key === 'Escape') {
+    if (bar.classList.contains('hidden')) showChrome();
+    else hideChrome();
+    return;
+  }
+  if (typing) return;
+
+  // triple-E with a highlight up: send it now. In the guest this is
+  // counted by the injected hook and read back by the poller; this
+  // covers the shell having focus.
+  if (e.key === 'e' || e.key === 'E') {
+    var nowE = Date.now();
+    if (nowE - eeeLast > 1200) eeeCount = 0;
+    eeeLast = nowE;
+    eeeCount++;
+    if (eeeCount >= 3) {
+      eeeCount = 0;
+      flashSentDot();
+      var t = lastPolledText || pendingText;
+      if (t && t.length >= 8) {
+        clearTimeout(pendingTimer);
+        pendingText = t;
+        ask(t);
+      }
+    }
+    return;
+  }
+
+  if (e.altKey && e.key === 'ArrowLeft') { backBtn.click(); }
+  if (e.altKey && e.key === 'ArrowRight') { fwdBtn.click(); }
+});
+
+// no right-click menu on the chrome itself; the frame keeps its own
+document.addEventListener('contextmenu', function (e) {
+  if (e.target === document.body || e.target === wrap) e.preventDefault();
+});
+
+// NOTE: no parent-document selectionchange listener. Selecting inside the
+// iframe does not change the shell's selection, so reading document here
+// would spuriously clear the pill. Frame selection arrives via
+// watchSelection() (same-origin read) and hook.js postMessages.
+
+/* ------------------------------------------------------------------ */
+/* boot                                                               */
+/* ------------------------------------------------------------------ */
+
+if ('serviceWorker' in navigator) {
+  // register right away (not on window load) so the SW is active and
+  // has claimed this client before the first navigation needs it
+  (function () {
+    var swUrl = '/sw.js';
+    // IWAs enforce Trusted Types: register() is a TrustedScriptURL sink
+    // and a bare string is blocked ("This document requires
+    // 'TrustedScriptURL' assignment"). The IWA default policy permits a
+    // page-created 'default' policy â€” verified live in the .swbn app.
+    try {
+      if (window.trustedTypes && trustedTypes.createPolicy) {
+        ttPolicy = trustedTypes.createPolicy('default', {
+          createScriptURL: function (u) { return u; },
+          createScript: function (s) { return s; }
+        });
+        swUrl = ttPolicy.createScriptURL(swUrl);
+      }
+    } catch (e) { /* plain-page mode: string registration is fine */ }
+    navigator.serviceWorker.register(swUrl, { scope: '/' }).catch(function () {});
+  })();
+}
+
+// debug handles (window scope: reliably reachable from devtools/CDP)
+window.__canvasFns = {
+  cfPoll: cfPoll, ask: ask, askImage: askImage, injectHook: injectHook,
+  screenshotAsk: screenshotAsk, captureCf: captureCf
+};
+‚XQ£G:statusC200Lcontent-typeXtext/javascript; charset=utf-8Mcache-controlHno-storeYó/* Injected into every proxied document. Reports selection to the shell. */
+(function () {
+  'use strict';
+  if (window.__canvasHook) return;
+  window.__canvasHook = true;
+
+  var last = '';
+  var timer = null;
+
+  function report(text) {
+    if (text === last) return;
+    last = text;
+    try {
+      window.parent.postMessage(
+        { source: 'canvas-hook', type: 'selection', text: text },
+        '*'
+      );
+    } catch (e) { /* detached */ }
+  }
+
+  function current() {
+    var sel = window.getSelection();
+    return sel ? String(sel).replace(/\s+/g, ' ').trim() : '';
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(function () { report(current()); }, 90);
+  }
+
+  document.addEventListener('selectionchange', schedule, true);
+  document.addEventListener('mouseup', schedule, true);
+  document.addEventListener('keyup', schedule, true);
+  document.addEventListener('touchend', schedule, true);
+  window.addEventListener('blur', function () { report(''); });
+
+  document.addEventListener(
+    'keydown',
+    function (e) {
+      if (e.key === 'Escape') {
+        try {
+          window.parent.postMessage({ source: 'canvas-hook', type: 'escape' }, '*');
+        } catch (err) { /* detached */ }
+      }
+    },
+    true
+  );
+})();
+‚XQ£G:statusC200Lcontent-typeXtext/javascript; charset=utf-8Mcache-controlHno-storeYN•/* Canvas â€” service worker.
+ * Serves the app shell from cache and proxies every remote page through
+ * the app's own origin, so the shell can read selections inside the frame.
+ */
+'use strict';
+
+var VERSION = 'canvas-v19';
+var DIR = new URL('./', self.location.href).pathname; // '/'
+var PROXY = DIR + '_p/';
+var LAST_KEY = DIR + '__canvas_last_origin';
+
+// The origin of the page currently shown in the frame. Sites build asset
+// URLs at runtime (`/cdn/x.js` inside a JS bundle), and those resolve
+// against the app origin, never through PROXY â€” so same-origin requests
+// that are not shell files get re-pointed at this origin.
+var lastOrigin = null;
+var lastOriginReady = caches.open(VERSION).then(function (c) {
+  return c.match(LAST_KEY).then(function (r) { return r ? r.text() : null; });
+}).then(function (v) { if (v) lastOrigin = v; }).catch(function () {});
+
+function rememberOrigin(origin) {
+  if (!origin || origin === lastOrigin) return Promise.resolve();
+  lastOrigin = origin;
+  return caches.open(VERSION)
+    .then(function (c) { return c.put(LAST_KEY, new Response(origin)); })
+    .catch(function () {});
+}
+
+var SHELL = [
+  DIR,
+  DIR + 'index.html',
+  DIR + 'app.css',
+  DIR + 'app.js',
+  DIR + 'hook.js',
+  DIR + 'manifest.json',
+  DIR + 'icons/icon128.png',
+  DIR + 'icons/icon512.png'
+];
+
+self.addEventListener('install', function (e) {
+  e.waitUntil(
+    caches.open(VERSION)
+      .then(function (c) { return c.addAll(SHELL); })
+      .catch(function () { /* partial cache is fine */ })
+      .then(function () { return self.skipWaiting(); })
+  );
+});
+
+self.addEventListener('activate', function (e) {
+  e.waitUntil(
+    caches.keys()
+      .then(function (keys) {
+        return Promise.all(keys.filter(function (k) { return k !== VERSION; })
+          .map(function (k) { return caches.delete(k); }));
+      })
+      .then(function () { return self.clients.claim(); })
+  );
+});
+
+self.addEventListener('fetch', function (event) {
+  var req = event.request;
+  var url = new URL(req.url);
+  var sameOrigin = url.origin === self.location.origin;
+
+  // ---- proxied target -------------------------------------------------
+  if (sameOrigin && url.pathname.indexOf(PROXY) === 0) {
+    event.respondWith(handleProxy(req, url, true));
+    return;
+  }
+
+  // ---- app assets -----------------------------------------------------
+  if (sameOrigin) {
+    if (req.mode === 'navigate') {
+      // A same-origin navigation that is not the shell itself is a
+      // root-absolute URL the page jumped to (e.g. /auth/login); send it
+      // to the origin the frame is showing instead of handing back the
+      // shell, which would look like the app restarted.
+      if (url.pathname === DIR || url.pathname === DIR + 'index.html') {
+        event.respondWith(shellFallback(req));
+        return;
+      }
+      event.respondWith(lastOriginReady.then(function () {
+        if (!lastOrigin) return shellFallback(req);
+        var dest = lastOrigin + url.pathname + url.search;
+        return proxiedFetch(req, dest, lastOrigin).then(function (res) {
+          return rewriteIfMarkup(res, lastOrigin, dest);
+        });
+      }));
+      return;
+    }
+    if (isShellAsset(url.pathname)) {
+      event.respondWith(asset(req));
+      return;
+    }
+    // Not ours: a root-absolute URL built at runtime by the page in the
+    // frame. Route it to the origin the frame is showing.
+    event.respondWith(lastOriginReady.then(function () {
+      if (!lastOrigin) return asset(req);
+      var dest = lastOrigin + url.pathname + url.search;
+      return proxiedFetch(req, dest, lastOrigin).then(function (res) {
+        return rewriteIfMarkup(res, lastOrigin, dest);
+      });
+    }));
+    return;
+  }
+
+  // ---- anything else the page reaches for (scripts, pixels, api) ------
+  if (req.method === 'GET' || req.method === 'HEAD') {
+    if (req.mode === 'navigate') {
+      // Canonicalise navigations so relative URLs inside the page resolve.
+      event.respondWith(Response.redirect(PROXY + encodeURIComponent(url.origin) + url.pathname + url.search, 302));
+      return;
+    }
+    event.respondWith(handleProxy(req, url, false));
+    return;
+  }
+
+  // Non-GET cross-origin requests: the shell's own API calls (Gemini)
+  // must go direct, but a proxied frame's calls (Google's batchexecute
+  // RPC uses absolute URLs) must go through serve.py â€” the browser would
+  // CORS-block them cross-origin, and there are no cookies on a direct
+  // fetch anyway. The frame's client URL carries the /_p/ prefix.
+  event.respondWith(
+    (event.clientId ? self.clients.get(event.clientId) : Promise.resolve(null))
+      .then(function (client) {
+        if (client && client.url.indexOf(PROXY) !== -1) return handleProxy(req, url, false);
+        return fetch(req);
+      })
+      .catch(function () { return fetch(req); })
+  );
+});
+
+/* ------------------------------------------------------------------ */
+/* shell                                                              */
+/* ------------------------------------------------------------------ */
+
+function isShellAsset(pathname) {
+  if (pathname === DIR || pathname === DIR + 'index.html') return true;
+  for (var i = 0; i < SHELL.length; i++) {
+    if (pathname === SHELL[i]) return true;
+  }
+  return pathname === DIR + 'sw.js';
+}
+
+function asset(req) {
+  return caches.match(req, { ignoreSearch: true }).then(function (hit) {
+    if (hit) return hit;
+    if (req.url.indexOf('/favicon.ico') !== -1) {
+      return new Response(null, { status: 204 });
+    }
+    return fetch(req).then(function (res) {
+      if (res && res.ok && res.type === 'basic') {
+        var copy = res.clone();
+        caches.open(VERSION).then(function (c) { c.put(req, copy); }).catch(function () {});
+      }
+      return res;
+    }).catch(function (e4) {
+      console.log('canvas sw: opaque fallback failed:', e4 && e4.message);
+      return new Response('offline', { status: 503, headers: { 'content-type': 'text/plain' } });
+    });
+  });
+}
+
+function shellFallback(req) {
+  return caches.match(DIR + 'index.html').then(function (hit) {
+    return hit || fetch(req);
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* proxy                                                              */
+/* ------------------------------------------------------------------ */
+
+function parseProxy(url) {
+  var rest = url.pathname.slice(PROXY.length);
+  var i = rest.indexOf('/');
+  var enc = i === -1 ? rest : rest.slice(0, i);
+  var path = i === -1 ? '/' : rest.slice(i);
+  var origin;
+  try { origin = decodeURIComponent(enc); } catch (e) { origin = null; }
+  if (!origin || !/^https?:\/\//.test(origin)) return null;
+  return { origin: origin, target: origin + path + url.search };
+}
+
+function handleProxy(req, url, proxied) {
+  var target = proxied ? parseProxy(url) : null;
+
+  if (proxied && target && req.mode === 'navigate') {
+    rememberOrigin(target.origin);
+  }
+
+  if (proxied && !target) {
+    return Promise.resolve(new Response('bad proxy url', { status: 400 }));
+  }
+
+  var targetUrl = proxied ? target.target : url.href;
+  var savedBody = null;
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    savedBody = req.clone();
+  }
+
+  var headers = new Headers();
+  var drop = {
+    host: 1, origin: 1, referer: 1, connection: 1, cookie: 1,
+    'content-length': 1, 'accept-encoding': 1,
+    'sec-fetch-site': 1, 'sec-fetch-mode': 1, 'sec-fetch-dest': 1, 'sec-fetch-user': 1,
+    'sec-ch-ua': 1, 'sec-ch-ua-mobile': 1, 'sec-ch-ua-platform': 1,
+    // Conditional headers name a cache entry that lives in the browser, not
+    // behind the proxy. Forwarded, they can turn a document into a bodiless
+    // 304 that no Response constructor accepts.
+    'if-none-match': 1, 'if-modified-since': 1, 'if-range': 1,
+    'upgrade-insecure-requests': 1
+  };
+  req.headers.forEach(function (v, k) {
+    if (!drop[k.toLowerCase()]) headers.set(k, v);
+  });
+  headers.set('referer', targetUrl);
+  headers.set('accept-encoding', 'gzip, deflate, br');
+
+  var init = {
+    method: req.method,
+    headers: headers,
+    redirect: 'follow',
+    credentials: 'omit',
+    cache: 'no-store'
+  };
+  if (req.method !== 'GET' && req.method !== 'HEAD') init.body = req.body;
+
+  function directLeg() {
+    return fetch(targetUrl, init).then(function (res) {
+      var out = new Headers();
+      res.headers.forEach(function (v, k) {
+        var lk = k.toLowerCase();
+        if (lk === 'content-encoding' || lk === 'content-length' ||
+            lk === 'content-security-policy' || lk === 'content-security-policy-report-only' ||
+            lk === 'x-frame-options' || lk === 'frame-options' ||
+            lk === 'cross-origin-opener-policy' || lk === 'cross-origin-embedder-policy' ||
+            lk === 'cross-origin-resource-policy' || lk === 'set-cookie' ||
+            lk === 'strict-transport-security' || lk === 'report-to' ||
+            lk === 'reporting-endpoints' || lk === 'permissions-policy') return;
+        out.set(k, v);
+      });
+
+      out.set('cross-origin-resource-policy', 'cross-origin');
+      out.set('cross-origin-embedder-policy', 'require-corp');
+      var finalOrigin = new URL(res.url || targetUrl).origin;
+
+      return rewriteIfMarkup(res, finalOrigin, res.url || targetUrl, out);
+    });
+  }
+
+  function wrapProxyResponse(res) {
+    if (!res.ok) throw new Error('status ' + res.status);
+    // Cross-origin (proxy host -> isolated-app) document under COEP
+    // require-corp: re-emit with the headers that let the shell frame
+    // accept it. Body is identity-encoded (serve.py forces it) and the
+    // HTML/CSS was already rewritten server-side.
+    return res.arrayBuffer().then(function (buf) {
+      var h = new Headers(res.headers);
+      h.set('cross-origin-resource-policy', 'cross-origin');
+      h.set('cross-origin-embedder-policy', 'require-corp');
+      h.delete('content-length');
+      h.delete('content-encoding');
+      h.delete('transfer-encoding');
+      h.delete('cross-origin-opener-policy');
+      return new Response(buf, { status: res.status, statusText: res.statusText, headers: h });
+    });
+  }
+
+  function proxyPath() {
+    if (proxied) {
+      var rest = url.pathname.slice(PROXY.length);
+      return PROXY + rest + url.search;
+    }
+    return PROXY + encodeURIComponent(url.origin) + url.pathname + url.search;
+  }
+
+  var legs = [];
+
+  // One attempt at one serve.py leg, with a fresh init and a fresh clone
+  // of the body for every leg: a consumed body cannot be resent.
+  function serveLeg(name, makeUrl) {
+    var h = new Headers();
+    var ct2 = req.headers.get('content-type');
+    if (ct2) h.set('content-type', ct2);
+    var legInit = {
+      method: req.method,
+      headers: h,
+      credentials: 'omit',
+      redirect: 'follow',
+      cache: 'no-store'
+    };
+    var ready = savedBody
+      ? savedBody.clone().blob().then(function (b) { legInit.body = b; })
+      : Promise.resolve();
+    return ready
+      .then(function () { return fetch(makeUrl(), legInit); })
+      .then(wrapProxyResponse)
+      .catch(function (e) {
+        legs.push(name + ' ' + ((e && e.message) || 'failed'));
+        throw e;
+      });
+  }
+
+  // serve.py first. It owns the per-origin cookie jar and a browser UA,
+  // which is what sites like Google gate their real pages (and their
+  // in-page RPC/XHR calls) on. A direct SW fetch carries no cookies
+  // (credentials:'omit') and Google answers it with a degraded fallback
+  // page or a 403 on the RPC endpoints. Direct fetch stays as the
+  // fallback for when the dev server is not running at all.
+  var chain = serveLeg('localhost', function () { return 'https://localhost:8092' + proxyPath(); })
+    .catch(function () { return serveLeg('lan', function () { return 'https://192.168.56.1:8092' + proxyPath(); }); })
+    .catch(function () {
+      if (!proxied) throw new Error('no relative leg');
+      return serveLeg('relative', function () { return req.url; });
+    });
+
+  return chain.catch(function () { return directLeg(); })
+    .catch(function (eDirect) {
+      legs.push('direct ' + (eDirect && eDirect.message));
+      return diagnosticResponse(legs, targetUrl);
+    });
+}
+
+/* Every failed leg, on screen. A blank frame tells nobody anything, and an
+ * opaque no-cors response cannot render inside a COEP require-corp document
+ * at all (Chrome blocks it with coep-frame-resource-needs-coep-header), so
+ * the honest fallback is a page that opts in to COEP and says what broke. */
+function diagnosticResponse(legs, targetUrl) {
+  var rows = legs.map(function (l) {
+    return '<li>' + escapeHtml(l) + '</li>';
+  }).join('');
+  return new Response(
+    '<!doctype html><meta charset="utf-8"><title>could not reach</title>' +
+    '<body style="margin:0;display:grid;place-items:center;min-height:100vh;background:#000;' +
+    'color:#888;font:13px system-ui"><div style="max-width:720px;padding:24px">' +
+    '<p style="color:#ccc;margin:0 0 12px">could not reach ' + escapeHtml(targetUrl) + '</p>' +
+    '<ul style="font-size:11px;line-height:1.7;padding-left:18px;margin:0">' + rows + '</ul>' +
+    '<p style="font-size:11px;color:#666;margin:14px 0 0">Is serve.py still running?</p>' +
+    '</div></body>',
+    { status: 502, headers: {
+      'content-type': 'text/html; charset=utf-8',
+      'cross-origin-resource-policy': 'cross-origin',
+      'cross-origin-embedder-policy': 'require-corp'
+    } }
+  );
+}
+
+/* Rewrite markup bodies and stamp the headers that let the shell frame
+ * accept the response (COEP require-corp on the app document otherwise
+ * rejects anything the proxy re-emits). */
+function rewriteIfMarkup(res, origin, finalUrl, headers) {
+  var out = headers ? new Headers(headers) : new Headers(res.headers);
+  out.set('cross-origin-resource-policy', 'cross-origin');
+  out.set('cross-origin-embedder-policy', 'require-corp');
+  var type = (res.headers.get('content-type') || '').toLowerCase();
+
+  if (type.indexOf('text/html') !== -1) {
+    return res.text().then(function (html) {
+      out.set('content-type', 'text/html; charset=utf-8');
+      out.set('cache-control', 'no-store');
+      return new Response(rewriteHtml(html, origin, finalUrl), { status: res.status, headers: out });
+    });
+  }
+
+  if (type.indexOf('text/css') !== -1) {
+    return res.text().then(function (css) {
+      out.set('content-type', 'text/css; charset=utf-8');
+      return new Response(rewriteCss(css, origin), { status: res.status, headers: out });
+    });
+  }
+
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers: out });
+}
+
+/* Direct fetch of a real URL, with the same https localhost / LAN proxy
+ * fallbacks the shell uses (inside the IWA the app origin is isolated-app://
+ * and CSP allows only https, so a bare fetch of the target is not enough). */
+function proxiedFetch(req, destUrl, origin) {
+  var headers = new Headers();
+  var drop = {
+    host: 1, origin: 1, referer: 1, connection: 1, cookie: 1,
+    'content-length': 1, 'accept-encoding': 1,
+    'sec-fetch-site': 1, 'sec-fetch-mode': 1, 'sec-fetch-dest': 1, 'sec-fetch-user': 1,
+    'sec-ch-ua': 1, 'sec-ch-ua-mobile': 1, 'sec-ch-ua-platform': 1,
+    // Conditional headers name a cache entry that lives in the browser, not
+    // behind the proxy. Forwarded, they can turn a document into a bodiless
+    // 304 that no Response constructor accepts.
+    'if-none-match': 1, 'if-modified-since': 1, 'if-range': 1,
+    'upgrade-insecure-requests': 1
+  };
+  req.headers.forEach(function (v, k) {
+    if (!drop[k.toLowerCase()]) headers.set(k, v);
+  });
+  headers.set('accept-encoding', 'gzip, deflate, br');
+
+  var init = {
+    method: req.method,
+    headers: headers,
+    redirect: 'follow',
+    credentials: 'omit',
+    cache: 'no-store'
+  };
+  var bare = { method: req.method, redirect: 'follow', credentials: 'omit' };
+  var hasBody = req.method !== 'GET' && req.method !== 'HEAD';
+
+  function viaLocal(base) {
+    var u = new URL(destUrl);
+    return base + PROXY + encodeURIComponent(origin) + u.pathname + u.search;
+  }
+
+  // serve.py legs first (cookie jar + browser UA server-side), direct
+  // fetch last. A 403/503 from a serve.py leg counts as failure here so
+  // the next leg still gets its chance, unlike a direct fetch whose
+  // error status would pass straight through to the page.
+  function serveAttempt(base) {
+    var legInit = { method: req.method, redirect: 'follow', credentials: 'omit' };
+    var ready = hasBody
+      ? req.clone().blob().then(function (b) { legInit.body = b; })
+      : Promise.resolve();
+    return ready
+      .then(function () { return fetch(viaLocal(base), legInit); })
+      .then(function (res) {
+        if (!res.ok) throw new Error('proxy status ' + res.status);
+        return res;
+      });
+  }
+
+  function directAttempt() {
+    var ready = hasBody
+      ? req.clone().blob().then(function (b) { init.body = b; })
+      : Promise.resolve();
+    return ready.then(function () { return fetch(destUrl, init); });
+  }
+
+  return serveAttempt('https://localhost:8092')
+    .catch(function () { return serveAttempt('https://192.168.56.1:8092'); })
+    .catch(function () { return directAttempt(); })
+    .catch(function () {
+      return new Response('', { status: 502, headers: { 'content-type': 'text/plain' } });
+    });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* rewriting                                                          */
+/* ------------------------------------------------------------------ */
+
+var URL_ATTRS = 'href|src|action|formaction|poster|data-src|data-href|longdesc|background|manifest|cite';
+
+function rewriteHtml(html, origin, finalUrl) {
+  var enc = encodeURIComponent(origin);
+
+  // protocol-relative and absolute references keep working via the SW
+  html = html.replace(new RegExp('\\b(' + URL_ATTRS + ')\\s*=\\s*(["\'])?//', 'gi'), function (m, a, q) {
+    return a + '=' + (q || '') + 'https://';
+  });
+
+  // root-absolute references -> proxy root
+  html = html.replace(new RegExp('\\b(' + URL_ATTRS + ')\\s*=\\s*(["\'])?/(?!/)', 'gi'), function (m, a, q) {
+    return a + '=' + (q || '') + PROXY + enc + '/';
+  });
+
+  // srcset lists
+  html = html.replace(/\b(srcset|imagesrcset)\s*=\s*(["'])([^"']*)\2/gi, function (m, a, q, list) {
+    var fixed = list.split(',').map(function (part) {
+      var bits = part.trim().split(/\s+/);
+      var u = bits[0] || '';
+      if (u.charAt(0) === '/' && u.charAt(1) !== '/') u = PROXY + enc + u;
+      else if (u.indexOf('//') === 0) u = 'https:' + u;
+      bits[0] = u;
+      return bits.join(' ');
+    }).join(', ');
+    return a + '=' + q + fixed + q;
+  });
+
+  // a page-declared <base> fights the proxy path base â€” drop it
+  html = html.replace(/<base\b[^>]*>/gi, '');
+
+  // selection hook, injected after rewriting so its path stays app-local
+  var hook = '<script src="' + DIR + 'hook.js" defer></script>';
+  if (/<\/head\s*>/i.test(html)) {
+    html = html.replace(/<\/head\s*>/i, hook + '</head>');
+  } else if (/<body\b[^>]*>/i.test(html)) {
+    html = html.replace(/<body\b[^>]*>/i, function (m) { return m + hook; });
+  } else {
+    html = hook + html;
+  }
+
+  return html;
+}
+
+function rewriteCss(css, origin) {
+  var enc = encodeURIComponent(origin);
+  css = css.replace(/url\(\s*(["']?)\//g, function (m, q) { return 'url(' + q + PROXY + enc + '/'; });
+  css = css.replace(/@import\s+(["'])\//g, function (m, q) { return '@import ' + q + PROXY + enc + '/'; });
+  return css;
+}
+‚XL£G:statusC200Lcontent-typeXapplication/manifest+jsonMcache-controlHno-storeYk{
+  "name": "Canvas",
+  "short_name": "Canvas",
+  "id": "isolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/",
+  "version": "1.0.1",
+  "description": "Canvas",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "unframed"
+  ],
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "isolated_storage": true,
+  "update_manifest_url": "https://raw.githubusercontent.com/killywilly/canvas-iwa/main/update.json",
+  "icons": [
+    {
+      "src": "/icons/icon128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "permissions_policy": {
+    "controlled-frame": [
+      "self"
+    ],
+    "cross-origin-isolated": [
+      "self"
+    ]
+  },
+  "service_worker": {
+    "src": "/sw.js",
+    "scope": "/",
+    "type": "classic"
+  },
+  "cross_origin_embedder_policy": {
+    "value": "require-corp"
+  },
+  "cross_origin_opener_policy": {
+    "value": "same-origin"
+  }
+}‚XL£G:statusC200Lcontent-typeXapplication/manifest+jsonMcache-controlHno-storeYk{
+  "name": "Canvas",
+  "short_name": "Canvas",
+  "id": "isolated-app://air4y4cu42yzzr4ditluar4a5tfjlll3orr7lekdd2t5c5u6ox46saacai/",
+  "version": "1.0.1",
+  "description": "Canvas",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "unframed"
+  ],
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "isolated_storage": true,
+  "update_manifest_url": "https://raw.githubusercontent.com/killywilly/canvas-iwa/main/update.json",
+  "icons": [
+    {
+      "src": "/icons/icon128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "permissions_policy": {
+    "controlled-frame": [
+      "self"
+    ],
+    "cross-origin-isolated": [
+      "self"
+    ]
+  },
+  "service_worker": {
+    "src": "/sw.js",
+    "scope": "/",
+    "type": "classic"
+  },
+  "cross_origin_embedder_policy": {
+    "value": "require-corp"
+  },
+  "cross_origin_opener_policy": {
+    "value": "same-origin"
+  }
+}‚X;£G:statusC200Lcontent-typeIimage/pngMcache-controlHno-storeYd‰PNG
+
+   
+IHDR   €   €   Ã>aË  +IDATxÚí=nÛ@…·3R©3rçFJVN«Æ¹S«pzN/À9€ 8 |û¾Àð"Ø²M‘Kîìð[àU")rçÍïþ…0b;9ùT4X7Ø6(T
+jð.ª¶¯¶mß!—Ö¼ì¢Áªý „eÛ·‹‚/ZÆ"¨i°5aZÁ£íi­B‘ÊÔß! 3¸›Ì54´$˜3<.Çþ†Ž6ÍX&_ŸWl°ˆ)üG:5;<&ÂŸ9	0û>ÜØôIõè8_Xã÷Éó}Ö	]@…ÏqÅ°KmŸŽò‚¨Ÿ¬ íÇ
+¼& ãù3šOp(ò§cæ…Å>VtÈì°šEðwzú¹¾¸øV__ÿ¬on~Õ··¿ë‡‡‡ƒÐoºF×êÝ;‹`ÐÓ‡Ÿý'Àûû?õóós=´éz–ž©g{ê+7Ñ¿#í!ð.„Ð9!CÚ¹çYšviåBz‡Œ]Å:»ôO-?]UUm¥é]ôNa›M hQðˆP†Fþ./¿›ü!"ès!Öµ^éY®MïnÝ´~ÞÖÀ$”fykú&àÜäçè‚%á?==ÕÞ›¾Ñ	Â…/¿ür`ÊxÃ	‚wáK¸ÊÍ5¸svöåÃ÷Ñ5ºV÷ŒéŽ¬ x¾oyÇè`=CÏÒ3=’ )bjØU¸1ª‘êƒY Vª—¢ü›)SÄªÈËÔwñëcAÿË5¤*…~¨æèþ««fR)½KŒoJ„Üü¾'‹“1ôNCZõK
+kr2ýÖŠ(1²i¾&•¸†š~ëÂïC‚TZŸ„ Šš½¿+	Rkýä¢ý¹	ÿ#XÐúÉ	ÐWûEšœgßêÝwÄ·¤õ“`ˆö[Jõ†¤ˆV3—I Ö÷-ò°|ËúÌÛ—Å°ä'!À Ø§)f@8ÐgÀ'UI1ÿh¿ô5ÿh¿ô‰þ‰ü Ï8y&Ë© ÀXþóï„ dnsã @DhZ5ÑÿŒ	Ð' iˆôý£ôëˆ }*€ÃŽø©ò/Â˜1È   Â€  ‚@@(JÁ€Á Àp0`B`J`R(`Z8`a`i`q(`y8`ƒÀ1lÃ&Q'lÅ6q'lÇF‘lÉV±lËfÑlÍvñlÏÁ‘15GÆph‡FqlÇÆqp$Grt,GÇrx4‡Gs||Íññ–	°#Á˜f7uÓ·Y«d‹%ÕX)¢¥–2ÕËŽ »bÑ”~yÌxÃò‚³ðà,šüC¨¬±æf
+¬ký* Ìe’Eì*Ü‚Ÿº,=¥°Ímª•5"d(ø¶"À:Ç	—êlM¤è³î VÓë2^É´ŠÜ§^k2†Ò¬)È ÿÐå<[yEPó´ÐA‚‘Vjð&!ô=KÏt"ôÿÀ®åöuÜ‘ å§¥½/ÇvÐoºF×êç‹TË}¬X&5;¬ö	° Cf‡EØo¹¥ƒ``ú÷²yÈÀ‘Ñÿ”tŽ{”á­†˜±öï‘àŽNr‹»ðQk3‚ŠÎr‡êUäÿ	–t˜;,Ã1­¹aC§¹Á&ôidÎ£þŽñÀ#˜-;û}H€ð?"î #³Mø†3	øŽ Á’:Ù<¦h­K bh¨Â7ŠÉï@„‚Ø ¹¯/BêÖùŽç›ü®a…UMÛWILý@Ë°n[<væÊ¶ÏÖckú_Ûö¤
+ƒw£	    IEND®B`‚‚X;£G:statusC200Lcontent-typeIimage/pngMcache-controlHno-storeYÑ‰PNG
+
+   
+IHDR         ôxÔú  ˜IDATxÚíÝ?R[É×?`e·ˆÈ¦&s6ßˆrHäIà˜ÄàœÀ“S…@•6@á
+P¬ v€vÀî«Ã ye,$¸Ý}žSõTýþ¼¯Ç¾WRn÷é¾£‘*¾ºngwêàÉé“³©ë9·S=À†ÝþôÛs6÷»4ûÚõË­ÔzýÞÔÑÓéòéËå¨ÕõÓoÙéÓoÛž_ze°ÿg°?žºðô$œE¸xú
+
+TóþlúÞS=ÀâÙ‚Çe#†ª}À÷”n/}±ÖvùôúÎˆ¢j™Ö†˜{_^€ÁÜ?ý¶Z.P} a@©·™Þ?5è¼y8µL ¶1ðiâ(¶‰ðÈH¥6ñ´ÿàP¼³jˆµý_&€j]èPëî×7ÍÐÖò€ó”@P~?€  ü ªÝ®~Í} Ì7Ú5ÐðÀ¿k; ÏlÜ5b¶7ÝïÔ> V9]Ð²@#ÓýÞÆ@ÿ‚·Z¨tð?6ÝÀ+—Ž¨u=õëî`ÈÝf*xY§~ 61àeC…vø[ë`½v
+ôÒþ ls§€—ÐèçÃÀ[Ð hÊ KjSþ·>t âÖ’Àæÿºü(t—ÀG#µõ~ ô¨ÿ* *qaäÖì€æ@õ‚Á_³ 57
+ „ eð@P?ìñ·Í€·	:+Àà€ fÓþ 2„ ËÖüÐ`ð !Àà B@‹À	 dwél è¼;À[ý  óÁVÿn2 ,ôÑA? à  ÿ `g€Ž °3@Ó h
+,qÝß€õíÕ¼îïÀ‹ÜWÙ`Ý ’õLÿÂGn â¨–Áÿýþ 0èù ïj ×n êÚ–? °5ÐÔ? X
+Ðõ vlqð?pS `+ø ‚Þ* œº °U§ÿ @CàÖÀ…›  oâBã htâ tNôô f<ý€Y Oÿ `ÀÓ? ˜ðô ég<ý@²Y€é¼çâ@Ñöœú Ó‡8óß…€ò½óÆ? è¼)ð5Àÿ  C
+þG.& TåÈÖ? °%Pó hÔü š€{ ªtïä? èœ¸j 8sá  jg¦ÿÀ2€é °`ú ,˜þ‡²ýöÛïý‡>:9ùÒýú÷£ñxÜßÜÜüàáá¡_·âçç?'þìÙ'þ›³ÿ~ü]Üh`Àá?PÎ ÿùó_îÕÕ÷æÛªYhˆ¿küãï. ÀN=‡Mÿ‡Ž](Øî@?ÿôÞjÍÏ"°uÇ«€K
+6;ØÇSòd2é³W\ƒÙŒP u¹J p¡` üñ¿Çiðxê½»»ëÕj×*®Y\»¸†>K0Œçÿ	^?à{ºv–@ €AxùäððS~þÍ€¿å@×<®½Ï ìór éÿçµË×ñãI4Ö­KîÈÏRqâ^Ä=Ñ? Ïº¶þkNíÇ¾÷–;ô[Úi÷ÊR¬ÑÐ9þþó¤oÐ¯;˜€ç¶ÿþYÓ)eÕVÅ=Õ3 ¿8`úÿxáÂÑþþûÇ¦2kú9zâ^Ç=÷Ù'©‹EàÖ…!“˜¶??÷yñð] ™[
+€¤mèó´¯Í
+h$e# @ZÇÌZÛW«ô
+ÄgÅw†4€ÓÿË‘‚i~¥,Â‘ izàw:Ÿê8uP é;o ¤‘½ûqŒ_m"ÄgË™t­½ÐÀÔ.~œ5ö©m4ÆgÍwŽ®•#]Lõ+ei€d;¦ÿ‡]¿R‚ ©ìF 8p!¨i;ŸóùU_à{l¤2 Õàc¿ê+8GÀBÔ l¤èÎþ¯_ÿ6²¨ª*>³vPüV@€®à7óYçW5÷x!¥€3‚Ò¦û­ó«–ú,P 3g P”˜:µŸ_õ
+žŸmßqŠ:@  ñ~vgö«>Á;â³î;  OOýJekôÝ§„ pëBà©_)³¤rë`<õ+e6€ŒÇ»l»ÃßS¿Rÿ
+°S €¦Ïï×á¯TÿËÞ+€ @s§ùÇc¿ðJ­Pñ]qŠ  ý”Ò  ¦ü•²$  3å¯ÔpK~S ¨b½ß”¿RÃ/	è@  èõ~SþJmnI@_  Öû•Ò  NõSªwz  höSª× šý”ê5‚ €óü•ò þJõv  €Á_)!  Â‡ü•ª ÄwÕo ƒíñWJÕSÎ
+@ Àà¯”  ¥„  0ø7U777â€˜8)n&Ö„_bþÏˆ?söç+!  ƒ¿ê·Ûàðùù·ö·ìúŽÿö,(Äß)þnE…  þê5™Lú««ïÿô5ö×Y0ˆCü[”€ @á[ýTÿf§¹ÅSôáá§&Ou‹SüÛâßèÉ·+[ pÈOOø±®OeÏrsüÛã˜!pX ÿæŸòcZÜðâÏ`\³B  [œš5øovÐ?9ùâe-k~&ãš	›
+>“ Wúªá§÷c­Ûì0a ®¥e¯F `@ÿa+Ö³£ÑÍgk3âÚÆ5VÃ† Ÿ-€dü÷´k×ž¤¶;s×Ü¬ÀpÁÕçJ  ‰øñTý«OÝ³¯ºŒs+œNøúŠßŸ' ý¨%ÛØK]æqoTï   l÷zšTS_Mƒ–·lD à§uSƒ¿_PÏ… ý, :þÓ¯ñ›êoci@€ :þÕJ?~þ6ƒ€lg €¦?µpêSTŽïƒ¥0M šþÔcÅIsÖ=sõÃÄ=Wš Á1¿‰§ûýÀåÈ¾#Ž °îŸìÉÆÁ'ÌŒe¦L?€ €uÿÝý¶õ±hÛ Ýú ¼Þ·ÑŠWÌúŒ°L|F”× Øïo­½Êù  ^ò£Ã;z/
+òù (ï©Eý8eï÷Ùà5â3dIíÇ2›& `êß”?–ôÒ  `ê¿œ-K¦üÙÄ’@ö­µ“ÉÄ1Ù ¦þ=™`—€^ Lý[ïG_€§~ Lý;¯ïÙðÔ €œSŽ÷mxêG `(Ù-5ø#h¢E H¹©Óßvè£A HöcStÞL;ÞÀ9@]]}¨ 4þü!KðÔ PYãŸÁ„ Oý ÉÄ—ÖàB€§~€Db[ŽÁ„ Oý ¶ýüAXé©ÿóç¿Ü€Å—×>pNÀºÑ;ä^  T*Û¶?ƒ?BÀëŸú½ÀÓu’üi1lëènOý žþ½Øº</òÔ Ðy÷x­e{c¼=õ# ˜2ü=ÕÛþ<¹ Ø{êG  ÙÓ¿í~Øø²fYOý ÖþuüC¢ñN×@ç¿¦?HÒ¡ÁwÀÓ¿¦?HÔè©ÀÓu~þÍý†©ø.xêG àM
+µîeõxêG è¼ñ¯¥ò4ÿíðÔ X¼®Ó~È½õ×S?@2±Ÿ·õŠÓÊÜkX>à:  hjnËŸCK  ~Òú±¿¦5 ’mý‹†&÷@  ÙÖ?ëš  Ïlÿqà €æ¿êÿø  ¬ù/zÜc €îå/Ñø€ Ð9ù¯ôŠcÝc €î¿/ qâ €½ÿžþ ZOÉ-Öx<v ºd/þqÞ?€ @·üµŸžþ Lÿ{ú@ Ðý_WÅ–F÷@  Y÷¿Î €.×á?öý tùÎþwæ?€ @—ëìÿÉdâÞ tÉ^ýûõëßî-€ À2ñ´ÜZÅ®÷@  ËsúŸƒ  nÿ‹ž÷@ `‰xZÖü€ `ý¿êŠ†F÷@  Ùú¿sÿ ’­ÿßÝÝ¹¯  ÙÖÿãuÆî+€ À3â‰Ùô? @çõ¿¦ÿ ¯Éuô/ @21`¶TûûïÝW €ç\]}wø @ç  gÿ  h ¬§â<÷@  Y Wÿ $k ´ý@  Ëw —ÿ  ¬èææ¦™ pxøÉ= X…ã ì °ÿ À€z*3rO V{æÿ€ ``µ³î)€ @—ë   H¶ðááÁý XUœ-T÷@  Ù N  Hx€   	Ï ° @  a Øßïž ¬âääK3Àý èòä~ $ ¶  ¬a<   S «¬2î'€ @² à        €¾Å9@  Ë÷"  @ @  @ @  @ @  @     @  @     @  @     @  @     @  @ è¼H  @ è¼Øë€    @    €Ÿk<»Ÿ  «Š³…Š ã~ ¬(¦Î    Úr? VtròE  @ È&Ði¥ö÷ß»§  Ù€Ó  VôÛo¿7 œ   Ðå{!Ðùù7÷@  KöB [ º|§Fq? Vtuõ½™e€èipO º\‡Ù	   °¢ÏŸÿ²  ÀY õV,g¸§  ÉÎ˜L&î)€ @¶³ ¢þøãî)€ @¦­€Q‡‡ŸÜS €UŒÇc'  Ø
+XoÝÝÝ¹§  Ùv8@  áN€¨8ÛÀ} XAl¡k¥¢§Á= èr½Ày   	£ö÷ß»¯  Ù½ @  a# í€  +ŠAÓ±À  k®““/î+€ Àsbÿ¼e  €dbÊ¼µ²   Ðå:ÈË  ’ö8@  a@Ôáá'÷@  [€w  $ìðŠ` €Dã\kåh` €gÄšyk¥@ `Í…€hpto –¸ºúÞ\ ¸¹¹qo ²mŒŠ×»¿  ]Ž×Ï*f6Ü_ €%bÊ¼Åò~  €%âuº-–ƒ  º\§š  H¼` @  án ;  îp. € @—ïP ³   ]¾wÌêîîÎ= è½À;  º|¯žU„›èupŸ ~²¿ÿ¾o¹"à¸Ï  ÄzyË!Ç} Ht&€†@ €¤Í€Q_¿þí> djœ5zO € @—çAN„Õ›‚]€ÎÉ€-V¼
+Ù½†_¾&Ür@Bq|n†ò”Ë·Gã¬ï	€-Mî
+p@ìüûb°_}ïÍ  Øè€ HÚ l6  ‘Éd’"ÄËÜo:/³•€\³ ±5Ð“
+™×ý×=ÿÃl €Y ý Ðèº¿Ù  [‚ú,5ÝsR‰ÏüáÙáZ >!´~<°óî_¿Œæ»ƒ à‡BS 4Ôô·î)›f ôh
+„FšþÌ  Ø*h
+Ä’žÙ  ’ÍØ€Ž³ $0ø›
+@ àI|‘³•íØî7Ìl@<D¸ 7
+cðŸ¯xÝ¸Y5€JÅX ƒÿkfl·E ¨P¬åe-! ƒ¿Ù €Ôâp! þf vgÛ(`ð7€ @·¹ãDk
+~°()”×:ø›
+ \Û îó® ’6fz[ €Á;KŒ±íØ= ÐèBÐm÷Å>%Ôùù7[  d->X¿¤ôœ,³of 
+Qÿ”—Ÿ°iñËXf ,hbB§Ò2  `) Šæ@}9Ëæûe¦M ÀR€¾ ¬÷§.áZ ÀR€µKšžòÏŽú±â7ÆçC ÀR€%Lù'ûù| 8 ÈÚ%ºü“-©Åo‹Ïˆ @á>þË/Ö/*ŽPöCÆ¢àœýxíe¿)>' 7“µð4c-“ùÞ³fÞÀ) àœr½XëWÞ·! à¼r;Ðáï= èhúÇÎ:gŽïƒPlÝ@?€Z8åé¸ÓöÄ=5ÝoÝÀù j¥Ý‚@¿î~ûý Ò¯{šú|Ù“mƒunë3óõ²¥0ý0 š• `à×ô‡ €¦@uuõÝÒ@¡Sýqo”¦? ¼4hã=~0Ë´Öø{/ùA ÀÎ€m×d2yüñ´nºÝ~–¸æqí•Ž ì(â‡4Þï³µqmWÿ 8.¸èY8iNÓà0M}q-=í;æ ¯®îG6^1+¬÷™Œk&œz½/ ¶6bíÚV«ÅŸÁ¸6}Ûý š_&ˆõìèbÏ8
+ÿæø·Ç50½oðG  €½Ôêífb­;ÝZœšSüÛâßè)ÿíÊ 8(¨‚‚8Ø&¦ÅãG»¦Y‚ø»Æß9þîñoð„ß;è !@½nú6½‰§èY0xËéÜøoÏúø;ÅßÍ2’Á !@õÛ?0ÄºzÊ31H¿ÄüŸæìÏW „ ¥”Á !@)eðG @PJü ¨‹ /¥úâEmõC ÀaAJ9ä „ ¥þ  ðÊSÝœæ¦T_Ì)’^ìƒ €W	+å•¾  °yq@ŒRjûß=¿A ¼©8)N)µ½Šïœß Š9+@s RýÆ›ýìñG À¥túƒ €æ@¥zÍ~   9P©^³ èPÊz? l±/À’€RëOù[ïG  ‰¾ KJ­>åo½ KJ™ò ïPÊyþ  àô@¥z§úÁËÀ­A¥4ú‘Êm€k³Jyê'•k ³JyêG €·Ÿ
+°S@õ
+vø{ê§Ä pæBPÚN››£†j¢â³¬ÃŸE 8u!(Ñáá§~2™AT•ŸÝøû.S¨S€âOÔ$¨jlòsš5€‚–®®¾YTÑŸQÓýTâ@  *>ü©?@¹ÎŸMßQj ».5¾W@€*aßùýTjwåB (eà'Ñ1À³r µ;9ùâü Õoc?|Ö|ç¨þ€¹ pé‚ÐÂŽøq6# 6ñÄŸ-ý4âr> Ø
+ˆ¥¥Lõ“eà\ 8rAh5xÇ€ê_pf¿Ÿ†Í€=„Ö·:G@õ+ìã·öFóå‚å@¡óóoÕ}ñ™p€év Ì€[ËÊ4?4ívQ ¸paÈ(ÞÏnV ×Ó~ÜsŸ}’ºX Ž]:o Ô+ÐèÚ¾7óÁ£ãE@# Ì)ÓÃÞ;ÐW}>ÜC{÷aI F@XÞ8‡Àuúq¯4ôÁŠ
+€Ž†õfbJYÏ@kúq/<éÃÎzG / N„5{¢©Ì©ƒýVOç‹knM^qà‚ pàÁË—
+âIt<øqMãÚšÚ‡W9-+†ÎXo¾¶¸þïÍ€°ùþ8föë×¿×­Íüót×"®I\ëø°³ù7 .	 Î€7ñÔÛòNƒø·Å¿Ñ`…ìÿ_ Þ¹PPF0ˆiðÙŒA %ï<ˆ¿[ügOôñw7ÐC1ÞV©éÿà½‹å„ûÞcÀŸE˜÷’Ð0ÌçÍžÞCü7gÿ}<ï~´jMÿ‡Ï\0 hÂÙ:À±À Ð5|ü¯e  0ýo  2Nÿ[ €¤Óÿ–  áô¿—ÀN»/ÿq( ìä>ügI¸v *×£×Öô9r! *G£!jú=¸˜ P…‡ÑP¥ 4ÿi€¤ÍBÀ…‹
+ E»
+]“ oòä?[ ñÖ¿%àÀ€"Œ6Yf  ÑÓ¿Y  Húôo  >ý› €¤Oÿf  áÓ¿Y  Húôït@ ØiïÔ¿5ßàM °]ƒŸùïM °“ç¯ »S÷n lEŒ¹»£JC  4Þø·$\º) °Q—£ÒJC  4Þø·$»A °Ç£’«sB  ôÕŸøg)  Lý¯ŽÜ0 ÄÑ¨¦²+  ìúw@ ìä8ðç!`Ï
+€ÙÕ\¶@c[þô €uÿçúnÝT Xê¶Úuÿgúœ  ¿Þï¿7j±¦ÿ°n0 ,ôqÔri
+€F›þVn6 <ºe*;  ¡Ž;  iÇ¿  !  þ¿Î  Ã^ƒ¿ƒ‚ pÐ 0øë	ðÀš¿  !  þm‡ 'P›Kƒ¿w Ð9Û_y‹  ·ú©õBÀGÛ(t›ßG#õæÏ
+Ð@IÍ~öøk@³ŸÒ €õ~µ±%{D ¶äÞ”¿% Lù«‚À‘] l¨ËÿÈH[vx7uíÃ
+À@bLyg„­«AÐl  ¯yê×èWñl€Þ  ^²Öï©¿ p`§  +vø9ÛÛ)pjY €_L÷ŸêðoYàÂ‡€'¦ûó-Ø- »»ßt¿ àË `àW‚  ~% `àWy^2¤Y îæ>/íQ¯Ú5`û @]Ûùtõ«Á_6dy  Ìi~/ëQ[›pº ÀÛžÚçi_½i¯À™0 °µAÿÌÚ¾ úJ·Lpìm„ ;/}ß±é}ÕÊù§š~ÙÄwj¿¾Ê²\pü´OõÖ—Häöé·ïØ´¾Rÿ
+ŽžRð¥Ù §úË§ß´#ƒ½RëƒÝ§%„Ù2ÂéSCÌõ³À¶žÞç{Îæ~—f¿S»~¹Ë¯ÿèÙ/Mæ[ó    IEND®B`‚H     Ê
